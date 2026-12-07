@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.techlads.nabz.core.designsystem.NabzColors
 import com.techlads.nabz.core.designsystem.component.BloodTypeChip
@@ -53,7 +55,9 @@ fun FindDonorsScreen(onOpenDonor: (Donor) -> Unit) {
             Text("Find donors", style = MaterialTheme.typography.headlineSmall)
             Text("Compatible, nearby, ready to help", style = MaterialTheme.typography.bodyMedium, color = NabzColors.Muted)
             Spacer(Modifier.height(14.dp))
-            NabzTextField(query, { query = it }, "Search name or area")
+            NabzTextField(query, { query = it },
+                "Search name or area",
+                KeyboardOptions( keyboardType = KeyboardType.Text))
         }
         Row(
             modifier = Modifier

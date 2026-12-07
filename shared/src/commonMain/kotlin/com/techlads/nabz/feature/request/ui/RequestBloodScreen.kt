@@ -30,6 +30,8 @@ import com.techlads.nabz.core.designsystem.component.PulseLogo
 import com.techlads.nabz.core.designsystem.component.ScreenTopBar
 import com.techlads.nabz.core.model.SampleData
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 
 @Composable
 fun RequestBloodScreen(onBack: () -> Unit, onSubmitted: () -> Unit) {
@@ -54,11 +56,14 @@ fun RequestBloodScreen(onBack: () -> Unit, onSubmitted: () -> Unit) {
         ) {
             Text("We’ll alert compatible donors near the hospital.", style = MaterialTheme.typography.bodyMedium, color = NabzColors.Muted)
             Spacer(Modifier.height(18.dp))
-            NabzTextField(patient, { patient = it }, "Patient name")
+            NabzTextField(patient, { patient = it }, "Patient name",
+                KeyboardOptions( keyboardType = KeyboardType.Text))
             Spacer(Modifier.height(12.dp))
-            NabzTextField(hospital, { hospital = it }, "Hospital")
+            NabzTextField(hospital, { hospital = it }, "Hospital",
+                KeyboardOptions( keyboardType = KeyboardType.Text))
             Spacer(Modifier.height(12.dp))
-            NabzTextField(units, { units = it }, "Units needed")
+            NabzTextField(units, { units = it }, "Units needed",
+                KeyboardOptions( keyboardType = KeyboardType.Text))
             Spacer(Modifier.height(16.dp))
             Text("Blood type", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))

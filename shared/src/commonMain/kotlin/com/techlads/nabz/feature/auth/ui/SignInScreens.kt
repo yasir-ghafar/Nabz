@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.techlads.nabz.core.designsystem.NabzColors
 import com.techlads.nabz.core.designsystem.component.NabzGhostButton
@@ -51,10 +53,14 @@ fun SignInScreen(
         Spacer(Modifier.height(6.dp))
         Text("Sign in with your phone. We’ll never share it with other donors.", style = MaterialTheme.typography.bodyMedium, color = NabzColors.Muted)
         Spacer(Modifier.height(28.dp))
-        NabzTextField(phone, { phone = it }, "Phone number")
+        NabzTextField(phone, { phone = it },
+            "Phone number",
+            KeyboardOptions( keyboardType = KeyboardType.Password))
         Spacer(Modifier.height(12.dp))
         //NabzTextField(otp, { otp = it }, "One-time code")
-        NabzTextField(password, { password = it }, "Password", isPassword = true)
+        NabzTextField(password, { password = it }, "Password",
+            KeyboardOptions( keyboardType = KeyboardType.Password),
+            true)
         Spacer(Modifier.height(24.dp))
         NabzPrimaryButton("Continue", onClick = { onSignedIn(phone) })
         Spacer(Modifier.height(12.dp))
